@@ -6,16 +6,18 @@
   <title>Personal Site — Bubble Nav &amp; Math Works</title>
   <style>
     :root {
-      --bg: #0c0f17;
-      --surface: #151a26;
-      --surface-2: #1c2333;
-      --text: #eef2ff;
-      --muted: #9aa6c2;
-      --accent: #6ee7b7;
-      --accent-2: #60a5fa;
-      --border: rgba(255, 255, 255, 0.09);
-      --bubble-base: 54px;
-      --bubble-active: 76px;
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --title: #0b1f3a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --accent-mid: #60a5fa;
+      --border: #e2e8f0;
+      --bubble-base: 56px;
+      --bubble-active: 78px;
     }
 
     * {
@@ -30,7 +32,7 @@
 
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at 50% -10%, #192238 0%, var(--bg) 55%);
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
       line-height: 1.65;
@@ -41,14 +43,14 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      backdrop-filter: blur(14px);
-      background: rgba(12, 15, 23, 0.72);
+      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.88);
       border-bottom: 1px solid var(--border);
       padding: 16px 20px;
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 104px;
+      min-height: 106px;
     }
 
     .bubble-nav {
@@ -62,9 +64,9 @@
       width: var(--bubble-base);
       height: var(--bubble-base);
       border-radius: 999px;
-      border: 1.5px solid rgba(255, 255, 255, 0.18);
-      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.16), rgba(28, 35, 51, 0.85));
-      color: var(--text);
+      border: 1.5px solid #93c5fd;
+      background: radial-gradient(circle at 30% 25%, #eff6ff, #dbeafe 65%, #bfdbfe);
+      color: var(--title);
       font-size: 0.78rem;
       font-weight: 600;
       letter-spacing: 0.02em;
@@ -79,25 +81,28 @@
         border-color 0.25s ease,
         box-shadow 0.35s ease,
         background 0.35s ease,
+        color 0.25s ease,
         transform 0.2s ease;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+      box-shadow:
+        0 4px 12px rgba(37, 99, 235, 0.12),
+        inset 0 2px 3px rgba(255, 255, 255, 0.85);
     }
 
     .bubble-btn:hover {
       transform: translateY(-2px);
-      border-color: rgba(110, 231, 183, 0.55);
+      border-color: var(--accent);
     }
 
     .bubble-btn.is-active {
       width: var(--bubble-active);
       height: var(--bubble-active);
-      font-size: 0.9rem;
-      border-color: var(--accent);
-      background: radial-gradient(circle at 30% 25%, rgba(110, 231, 183, 0.34), rgba(96, 165, 250, 0.18) 65%, rgba(21, 26, 38, 0.95));
+      font-size: 0.92rem;
+      color: #ffffff;
+      border-color: #1d4ed8;
+      background: radial-gradient(circle at 30% 25%, #60a5fa, #2563eb 65%, #1d4ed8);
       box-shadow:
-        0 0 28px rgba(110, 231, 183, 0.28),
-        0 10px 24px rgba(0, 0, 0, 0.45),
-        inset 0 1px 2px rgba(255, 255, 255, 0.35);
+        0 8px 22px rgba(37, 99, 235, 0.32),
+        inset 0 2px 4px rgba(255, 255, 255, 0.45);
     }
 
     /* Scrollable Page Container */
@@ -132,11 +137,12 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 28px;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
 
     .hero-block h1 {
-      font-size: clamp(1.7rem, 3.5vw, 2.35rem);
+      font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+      color: var(--title);
       margin-bottom: 10px;
     }
 
@@ -146,17 +152,18 @@
     }
 
     .scroll-section {
-      background: var(--surface);
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 24px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
     }
 
     .scroll-section h2 {
       font-size: 1.2rem;
       margin-bottom: 10px;
-      color: var(--accent);
+      color: var(--title);
     }
 
     .scroll-section p {
@@ -177,9 +184,10 @@
 
     .pill-tag {
       font-size: 0.8rem;
-      color: var(--text);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+      font-weight: 500;
+      color: var(--title);
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
       padding: 4px 12px;
       border-radius: 999px;
     }
@@ -192,14 +200,15 @@
     }
 
     .work-card {
-      background: var(--surface);
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 20px;
       overflow: hidden;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
     }
 
     .work-header {
-      padding: 20px 24px 12px;
+      padding: 20px 24px 10px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -210,13 +219,15 @@
     .work-title {
       font-size: 1.25rem;
       font-weight: 700;
+      color: var(--title);
     }
 
     .work-tag {
       font-size: 0.78rem;
+      font-weight: 600;
       color: var(--accent);
-      background: rgba(110, 231, 183, 0.12);
-      border: 1px solid rgba(110, 231, 183, 0.3);
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
       padding: 3px 10px;
       border-radius: 999px;
     }
@@ -239,7 +250,8 @@
       width: 100%;
       height: 300px;
       border-radius: 12px;
-      background: #090c13;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
     }
 
     .work-controls {
@@ -258,23 +270,31 @@
       gap: 8px;
     }
 
+    .work-controls strong {
+      color: var(--title);
+    }
+
     .work-controls input[type="range"] {
       accent-color: var(--accent);
     }
 
     .pipeline-note {
       margin-top: 32px;
-      background: rgba(96, 165, 250, 0.08);
-      border: 1px dashed rgba(96, 165, 250, 0.4);
+      background: #eff6ff;
+      border: 1px dashed #93c5fd;
       border-radius: 16px;
       padding: 18px 22px;
       font-size: 0.9rem;
       color: var(--muted);
     }
 
+    .pipeline-note strong {
+      color: var(--title);
+    }
+
     .pipeline-note code {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.08);
+      color: var(--title);
+      background: #dbeafe;
       padding: 2px 6px;
       border-radius: 6px;
     }
@@ -422,13 +442,13 @@
           x += r * Math.cos(n * t);
           y += r * Math.sin(n * t);
 
-          ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
+          ctx.strokeStyle = "rgba(100, 116, 139, 0.35)";
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.arc(prevX, prevY, Math.abs(r), 0, Math.PI * 2);
           ctx.stroke();
 
-          ctx.strokeStyle = "rgba(110, 231, 183, 0.5)";
+          ctx.strokeStyle = "rgba(37, 99, 235, 0.55)";
           ctx.beginPath();
           ctx.moveTo(prevX, prevY);
           ctx.lineTo(x, y);
@@ -437,7 +457,7 @@
 
         // Connect arm tip to wave plot
         const waveStartX = width * 0.54;
-        ctx.strokeStyle = "rgba(96, 165, 250, 0.45)";
+        ctx.strokeStyle = "rgba(37, 99, 235, 0.4)";
         ctx.setLineDash([4, 4]);
         ctx.beginPath();
         ctx.moveTo(x, y);
@@ -446,7 +466,7 @@
         ctx.setLineDash([]);
 
         // Draw traced wave
-        ctx.strokeStyle = "#6ee7b7";
+        ctx.strokeStyle = "#1d4ed8";
         ctx.lineWidth = 2.2;
         ctx.beginPath();
         trail.forEach((pt, idx) => {
@@ -465,7 +485,7 @@
         const rx = Math.min(width * 0.38, 220);
         const ry = Math.min(height * 0.38, 115);
 
-        ctx.strokeStyle = "#60a5fa";
+        ctx.strokeStyle = "#2563eb";
         ctx.lineWidth = 2;
         ctx.beginPath();
 
@@ -483,7 +503,7 @@
         const curTheta = t * 0.6;
         const mx = cx + rx * Math.sin(2 * curTheta + t * 0.4);
         const my = cy + ry * Math.sin(ratioB * curTheta);
-        ctx.fillStyle = "#6ee7b7";
+        ctx.fillStyle = "#0b1f3a";
         ctx.beginPath();
         ctx.arc(mx, my, 5, 0, Math.PI * 2);
         ctx.fill();
