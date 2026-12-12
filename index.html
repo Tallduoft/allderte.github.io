@@ -33,7 +33,7 @@
       background: radial-gradient(circle at 50% -10%, #192238 0%, var(--bg) 55%);
       color: var(--text);
       min-height: 100vh;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     /* Top Bubble Navigation */
@@ -142,7 +142,7 @@
 
     .hero-block p {
       color: var(--muted);
-      max-width: 65ch;
+      max-width: 68ch;
     }
 
     .scroll-section {
@@ -155,12 +155,33 @@
 
     .scroll-section h2 {
       font-size: 1.2rem;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       color: var(--accent);
     }
 
     .scroll-section p {
       color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .scroll-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pill-tag {
+      font-size: 0.8rem;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 999px;
     }
 
     /* Works & Math Animation Cards */
@@ -273,32 +294,47 @@
       <div class="hero-block">
         <h1>About Me</h1>
         <p>
-          Replace this introduction with your bio, focus areas, and what draws you to building
-          interactive visuals, math animations, and software.
+          I am a first-year PhD student in Statistics at the University of Toronto (UofT),
+          working across probability, stochastic dynamics, and information-theoretic ideas in
+          statistics. I completed my undergraduate degree in 2023 in Mathematics with a minor in
+          Computer Science.
         </p>
       </div>
 
       <article class="scroll-section">
-        <h2>Background &amp; Curiosity</h2>
+        <h2>Statistics &amp; Research Interests</h2>
         <p>
-          Use scroll sections like this one to share your story, education, or how you combine
-          code, design, and mathematical intuition. Because each bubble switches to a dedicated
-          scrollable view, you can make this page as long as you want without cluttering the header.
+          My NSERC proposal focused on convergence of a numéraire measured through Rényi
+          divergence—a topic that naturally bridges information theory, measure changes, and
+          statistical asymptotics. I am also drawn to stochastic differential equations (SDEs)
+          and how continuous-time random dynamics behave and converge.
         </p>
+        <div class="tag-row">
+          <span class="pill-tag">Rényi Divergence &amp; Numéraire Convergence</span>
+          <span class="pill-tag">Information Theory &amp; Asymptotics</span>
+          <span class="pill-tag">Stochastic Differential Equations (SDEs)</span>
+        </div>
       </article>
 
       <article class="scroll-section">
-        <h2>How I Build Things</h2>
+        <h2>Pure Math Interests</h2>
         <p>
-          Describe your workflow—whether that means prototyping math equations in code, sketching
-          interactions, or turning abstract ideas into visual experiments.
+          Alongside statistics, my pure mathematics interests center on probability theory and
+          combinatorics—exploring discrete structures, counting arguments, and probabilistic
+          methods.
         </p>
+        <div class="tag-row">
+          <span class="pill-tag">Probability Theory</span>
+          <span class="pill-tag">Combinatorics</span>
+        </div>
       </article>
 
       <article class="scroll-section">
-        <h2>Contact &amp; Links</h2>
+        <h2>Background &amp; Code</h2>
         <p>
-          Add your email, GitHub, or social links here as your site evolves.
+          Graduated in 2023 with a B.Sc. in Mathematics and a minor in Computer Science before
+          starting my PhD in Statistics at UofT. I enjoy pairing mathematical ideas with code and
+          interactive visual animations in the Works section.
         </p>
       </article>
     </section>
