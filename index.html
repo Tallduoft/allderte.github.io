@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Site — Bubble Nav &amp; Math Works</title>
+  <style>
+    :root {
+      --bg: #0c0f17;
+      --surface: #151a26;
+      --surface-2: #1c2333;
+      --text: #eef2ff;
+      --muted: #9aa6c2;
+      --accent: #6ee7b7;
+      --accent-2: #60a5fa;
+      --border: rgba(255, 255, 255, 0.09);
+      --bubble-base: 54px;
+      --bubble-active: 76px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 50% -10%, #192238 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* Top Bubble Navigation */
+    .bubble-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(12, 15, 23, 0.72);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 104px;
+    }
+
+    .bubble-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .bubble-btn {
+      width: var(--bubble-base);
+      height: var(--bubble-base);
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.16), rgba(28, 35, 51, 0.85));
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 6px;
+      transition:
+        width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+        height 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+        border-color 0.25s ease,
+        box-shadow 0.35s ease,
+        background 0.35s ease,
+        transform 0.2s ease;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+    }
+
+    .bubble-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(110, 231, 183, 0.55);
+    }
+
+    .bubble-btn.is-active {
+      width: var(--bubble-active);
+      height: var(--bubble-active);
+      font-size: 0.9rem;
+      border-color: var(--accent);
+      background: radial-gradient(circle at 30% 25%, rgba(110, 231, 183, 0.34), rgba(96, 165, 250, 0.18) 65%, rgba(21, 26, 38, 0.95));
+      box-shadow:
+        0 0 28px rgba(110, 231, 183, 0.28),
+        0 10px 24px rgba(0, 0, 0, 0.45),
+        inset 0 1px 2px rgba(255, 255, 255, 0.35);
+    }
+
+    /* Scrollable Page Container */
+    .page-container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 40px 20px 120px;
+    }
+
+    .page-view {
+      display: none;
+      animation: fadeUp 0.3s ease;
+    }
+
+    .page-view.is-active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+
+    .hero-block h1 {
+      font-size: clamp(1.7rem, 3.5vw, 2.35rem);
+      margin-bottom: 10px;
+    }
+
+    .hero-block p {
+      color: var(--muted);
+      max-width: 65ch;
+    }
+
+    .scroll-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 22px;
+    }
+
+    .scroll-section h2 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+
+    .scroll-section p {
+      color: var(--muted);
+    }
+
+    /* Works & Math Animation Cards */
+    .works-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .work-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .work-header {
+      padding: 20px 24px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .work-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .work-tag {
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: rgba(110, 231, 183, 0.12);
+      border: 1px solid rgba(110, 231, 183, 0.3);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .work-desc {
+      padding: 0 24px 16px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .canvas-stage {
+      background: var(--surface-2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 12px;
+    }
+
+    canvas.math-canvas {
+      display: block;
+      width: 100%;
+      height: 300px;
+      border-radius: 12px;
+      background: #090c13;
+    }
+
+    .work-controls {
+      padding: 14px 24px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .work-controls label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .work-controls input[type="range"] {
+      accent-color: var(--accent);
+    }
+
+    .pipeline-note {
+      margin-top: 32px;
+      background: rgba(96, 165, 250, 0.08);
+      border: 1px dashed rgba(96, 165, 250, 0.4);
+      border-radius: 16px;
+      padding: 18px 22px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .pipeline-note code {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <header class="bubble-header">
+    <nav class="bubble-nav" aria-label="Primary pages">
+      <button class="bubble-btn is-active" data-page="about" type="button">About</button>
+      <button class="bubble-btn" data-page="works" type="button">Works</button>
+    </nav>
+  </header>
+
+  <main class="page-container">
+    <!-- ABOUT ME PAGE (Scroll-down) -->
+    <section id="page-about" class="page-view is-active" aria-label="About Me">
+      <div class="hero-block">
+        <h1>About Me</h1>
+        <p>
+          Replace this introduction with your bio, focus areas, and what draws you to building
+          interactive visuals, math animations, and software.
+        </p>
+      </div>
+
+      <article class="scroll-section">
+        <h2>Background &amp; Curiosity</h2>
+        <p>
+          Use scroll sections like this one to share your story, education, or how you combine
+          code, design, and mathematical intuition. Because each bubble switches to a dedicated
+          scrollable view, you can make this page as long as you want without cluttering the header.
+        </p>
+      </article>
+
+      <article class="scroll-section">
+        <h2>How I Build Things</h2>
+        <p>
+          Describe your workflow—whether that means prototyping math equations in code, sketching
+          interactions, or turning abstract ideas into visual experiments.
+        </p>
+      </article>
+
+      <article class="scroll-section">
+        <h2>Contact &amp; Links</h2>
+        <p>
+          Add your email, GitHub, or social links here as your site evolves.
+        </p>
+      </article>
+    </section>
+
+    <!-- WORKS PAGE (Scroll-down + Math Animation Registry) -->
+    <section id="page-works" class="page-view" aria-label="Works">
+      <div class="hero-block">
+        <h1>Works &amp; Math Animations</h1>
+        <p>
+          Scroll down through interactive mathematical experiments. Adding a new work only requires
+          registering an animation function in <code>MATH_ANIMATIONS</code> and adding an entry to
+          <code>WORKS_DATA</code> in the script below.
+        </p>
+      </div>
+
+      <div id="works-list" class="works-list"></div>
+
+      <aside class="pipeline-note">
+        <strong>Pipeline for adding new works:</strong> Add a <code>render(ctx, state)</code> function
+        inside <code>MATH_ANIMATIONS</code>, then push a new object to <code>WORKS_DATA</code> with
+        <code>id</code>, <code>title</code>, <code>tag</code>, <code>description</code>, and
+        <code>animationKey</code>. The card and scroll stage render automatically.
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    // 1. Bubble Navigation Logic (active bubble expands)
+    const bubbles = document.querySelectorAll(".bubble-btn");
+    const pages = document.querySelectorAll(".page-view");
+    const activeAnimations = [];
+
+    function setActivePage(pageName) {
+      bubbles.forEach((btn) => {
+        const isTarget = btn.dataset.page === pageName;
+        btn.classList.toggle("is-active", isTarget);
+        btn.setAttribute("aria-current", isTarget ? "page" : "false");
+      });
+
+      pages.forEach((page) => {
+        page.classList.toggle("is-active", page.id === `page-${pageName}`);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      resizeAllCanvases();
+    }
+
+    bubbles.forEach((btn) => {
+      btn.addEventListener("click", () => setActivePage(btn.dataset.page));
+    });
+
+    // 2. Easy Pipeline: Register math animation functions here
+    const MATH_ANIMATIONS = {
+      epicycles({ ctx, width, height, t, param }) {
+        ctx.clearRect(0, 0, width, height);
+        const harmonics = Math.round(param);
+        const cx = width * 0.3;
+        const cy = height * 0.5;
+        const scale = Math.min(width, height) * 0.16;
+
+        let x = cx;
+        let y = cy;
+        const trail = [];
+
+        // Sum odd harmonics: 4/pi * sum(sin((2k-1)*wt)/(2k-1))
+        for (let step = 0; step <= 260; step++) {
+          const sampleT = t - step * 0.015;
+          let px = cx;
+          let py = cy;
+          for (let k = 0; k < harmonics; k++) {
+            const n = 2 * k + 1;
+            const r = (scale * 4) / (Math.PI * n);
+            px += r * Math.cos(n * sampleT);
+            py += r * Math.sin(n * sampleT);
+          }
+          trail.push({ x: px, y: py });
+        }
+
+        // Draw rotating circles at current time t
+        for (let k = 0; k < harmonics; k++) {
+          const n = 2 * k + 1;
+          const r = (scale * 4) / (Math.PI * n);
+          const prevX = x;
+          const prevY = y;
+          x += r * Math.cos(n * t);
+          y += r * Math.sin(n * t);
+
+          ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(prevX, prevY, Math.abs(r), 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.strokeStyle = "rgba(110, 231, 183, 0.5)";
+          ctx.beginPath();
+          ctx.moveTo(prevX, prevY);
+          ctx.lineTo(x, y);
+          ctx.stroke();
+        }
+
+        // Connect arm tip to wave plot
+        const waveStartX = width * 0.54;
+        ctx.strokeStyle = "rgba(96, 165, 250, 0.45)";
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(waveStartX, y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Draw traced wave
+        ctx.strokeStyle = "#6ee7b7";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        trail.forEach((pt, idx) => {
+          const wx = waveStartX + idx * ((width - waveStartX - 24) / trail.length);
+          if (idx === 0) ctx.moveTo(wx, pt.y);
+          else ctx.lineTo(wx, pt.y);
+        });
+        ctx.stroke();
+      },
+
+      lissajous({ ctx, width, height, t, param }) {
+        ctx.clearRect(0, 0, width, height);
+        const ratioB = param;
+        const cx = width * 0.5;
+        const cy = height * 0.5;
+        const rx = Math.min(width * 0.38, 220);
+        const ry = Math.min(height * 0.38, 115);
+
+        ctx.strokeStyle = "#60a5fa";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+
+        const points = 420;
+        for (let i = 0; i <= points; i++) {
+          const theta = (i / points) * Math.PI * 2 + t * 0.6;
+          const px = cx + rx * Math.sin(2 * theta + t * 0.4);
+          const py = cy + ry * Math.sin(ratioB * theta);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        // Moving phase marker
+        const curTheta = t * 0.6;
+        const mx = cx + rx * Math.sin(2 * curTheta + t * 0.4);
+        const my = cy + ry * Math.sin(ratioB * curTheta);
+        ctx.fillStyle = "#6ee7b7";
+        ctx.beginPath();
+        ctx.arc(mx, my, 5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    };
+
+    // 3. Easy Pipeline: Add new works here
+    const WORKS_DATA = [
+      {
+        id: "fourier-square",
+        title: "Fourier Harmonic Epicycles",
+        tag: "Trigonometry · Series",
+        description:
+          "Rotating vectors sum odd sine/cosine harmonics to approximate a square wave in real time.",
+        animationKey: "epicycles",
+        paramLabel: "Harmonics",
+        min: 1,
+        max: 9,
+        step: 1,
+        defaultParam: 5
+      },
+      {
+        id: "lissajous-phase",
+        title: "Lissajous Phase Curves",
+        tag: "Parametric · Oscillations",
+        description:
+          "Perpendicular sinusoidal oscillators trace closed or drifting parametric figures as frequency ratio shifts.",
+        animationKey: "lissajous",
+        paramLabel: "Frequency Y",
+        min: 1,
+        max: 6,
+        step: 0.25,
+        defaultParam: 3
+      }
+    ];
+
+    const worksListEl = document.getElementById("works-list");
+
+    function renderWorks() {
+      worksListEl.innerHTML = "";
+
+      WORKS_DATA.forEach((work) => {
+        const card = document.createElement("article");
+        card.className = "work-card";
+
+        card.innerHTML = `
+          <div class="work-header">
+            <h2 class="work-title">${work.title}</h2>
+            <span class="work-tag">${work.tag}</span>
+          </div>
+          <p class="work-desc">${work.description}</p>
+          <div class="canvas-stage">
+            <canvas class="math-canvas" id="canvas-${work.id}"></canvas>
+          </div>
+          <div class="work-controls">
+            <label>
+              <span>${work.paramLabel}: <strong id="val-${work.id}">${work.defaultParam}</strong></span>
+              <input
+                id="slider-${work.id}"
+                type="range"
+                min="${work.min}"
+                max="${work.max}"
+                step="${work.step}"
+                value="${work.defaultParam}"
+              />
+            </label>
+          </div>
+        `;
+
+        worksListEl.appendChild(card);
+
+        const canvas = card.querySelector("canvas");
+        const slider = card.querySelector("input[type='range']");
+        const valLabel = card.querySelector(`#val-${work.id}`);
+
+        const state = {
+          canvas,
+          ctx: canvas.getContext("2d"),
+          width: 600,
+          height: 300,
+          param: work.defaultParam,
+          renderFn: MATH_ANIMATIONS[work.animationKey]
+        };
+
+        slider.addEventListener("input", () => {
+          state.param = parseFloat(slider.value);
+          valLabel.textContent = state.param;
+        });
+
+        activeAnimations.push(state);
+      });
+
+      resizeAllCanvases();
+    }
+
+    function resizeAllCanvases() {
+      const dpr = window.devicePixelRatio || 1;
+      activeAnimations.forEach((item) => {
+        const rect = item.canvas.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        item.width = rect.width;
+        item.height = rect.height;
+        item.canvas.width = Math.round(rect.width * dpr);
+        item.canvas.height = Math.round(rect.height * dpr);
+        item.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      });
+    }
+
+    window.addEventListener("resize", resizeAllCanvases);
+    renderWorks();
+
+    const startTime = performance.now();
+    function loop(now) {
+      const t = (now - startTime) * 0.0015;
+      activeAnimations.forEach((item) => {
+        if (item.width > 0 && item.height > 0 && typeof item.renderFn === "function") {
+          item.renderFn({
+            ctx: item.ctx,
+            width: item.width,
+            height: item.height,
+            t,
+            param: item.param
+          });
+        }
+      });
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
